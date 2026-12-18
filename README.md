@@ -11,7 +11,7 @@
 - Release：<https://github.com/dengt001/mario-party-advance-zh/releases>
 - 当前版本：`v0.8.0-preview`
 - 补丁文件：`MarioPartyAdvance_CN_v8.ips`
-- 验证截图包：`MarioPartyAdvance_v8_验证截图.zip`
+- 验证截图包：`MarioPartyAdvance_v8_screenshots.zip`
 - 版本进展：[`CHANGELOG.md`](CHANGELOG.md)
 
 ## 适用原版
