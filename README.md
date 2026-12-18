@@ -9,9 +9,9 @@
 最新补丁请前往 Releases 页面下载：
 
 - Release：<https://github.com/dengt001/mario-party-advance-zh/releases>
-- 当前版本：`v0.8.0-preview`
-- 补丁文件：`MarioPartyAdvance_CN_v8.ips`
-- 验证截图包：`MarioPartyAdvance_v8_screenshots.zip`
+- 当前版本：`v0.9.0-preview`
+- 补丁文件：`MarioPartyAdvance_CN_v9.ips`
+- 验证截图包：`MarioPartyAdvance_v9_screenshots.zip`
 - 版本进展：[`CHANGELOG.md`](CHANGELOG.md)
 
 ## 适用原版
@@ -24,27 +24,27 @@
 | SHA256 | `9966220a787c51f6c2e57149fd88440881a28344a7e1b024dfd8bc32ce0d343c` |
 | CRC32 | `F094A4CB` |
 
-补丁应用后的预期文件（v8）：
+补丁应用后的预期文件（v9）：
 
 | 项目 | 值 |
 |---|---|
-| MD5 | `562497103d7b3f496cf120243cea26cf` |
-| SHA256 | `76478c89855e4d28cfdb248f9ef7eca33eb75bc50827a85d81df3beeea158719` |
-| CRC32 | `72A4063D` |
+| MD5 | `d5eb6b0c3196ec378e2b1b6e41c93eb3` |
+| SHA256 | `087b1b513ba855c83c35de6d97e945baeefe0b7350278b1e6d95b1f34785174f` |
+| CRC32 | `974F7585` |
 
 IPS 补丁文件校验：
 
 | 项目 | 值 |
 |---|---|
-| MD5 | `55d5e0f187f6eaf18fe0cc5533586a35` |
-| SHA256 | `515d8e5c713fa94a0091ad098d58271acf5d70440dbfccbdbcadfe97bb4511cb` |
+| MD5 | `2bb8fd1f638a84c1eab4be47dd937b89` |
+| SHA256 | `0ecde21a7f8304890c2f0ea8fd3deb3b7799272aba2aa451b5b8ae139fb10b28` |
 
 ## 使用方法
 
 1. 准备上述校验值一致的美版原版 ROM，并复制一份作为补丁目标，不要直接覆盖唯一原版备份。
 2. 使用支持 IPS 的补丁工具，例如 FLIPS、Luna IPS 等。
-3. 选择原版 ROM 和 `MarioPartyAdvance_CN_v8.ips`，应用补丁并保存为新的 `.gba` 文件。
-4. 检查输出 ROM 的 MD5 是否为 `562497103d7b3f496cf120243cea26cf`。
+3. 选择原版 ROM 和 `MarioPartyAdvance_CN_v9.ips`，应用补丁并保存为新的 `.gba` 文件。
+4. 检查输出 ROM 的 MD5 是否为 `d5eb6b0c3196ec378e2b1b6e41c93eb3`。
 5. 使用 GBA 模拟器或合法烧录设备运行。
 
 模拟器试玩建议使用 mGBA。实机烧录可能受到烧录卡、供电、接触和卡带兼容性影响；若出现擦写失败，请先更换烧录环境，不要直接判定为补丁问题。
@@ -65,9 +65,11 @@ IPS 补丁文件校验：
 - “当然！”与“绿色骰子格”两个点名字符串尚未在真实流程中定点截图确认（缺字已由字库覆盖硬校验证明补齐）。
 - 小游戏说明/结算底部 `B…Back / A…Start` 英文位图尚未定位替换。
 - 10 款小游戏关键路径尚未重跑完整回归。
+- v9 新增 5 条提示已通过静态差异审计、离线 tile 预览与隐藏 mGBA 冷启动冒烟，但尚未在实机流程中逐条走到触发点补 F12。
+- 小游戏说明/结算为独立视觉样式，不属于 map_hint 流；v9 未覆盖、未宣称修复。
 - 姓名输入键盘的 16×8 `OK` 区域因 8px 中文点阵清晰度不足，暂时保留原版英文 `OK`。
 - 8 条异常原始记录（`B71:23`、`B80:29..35`）保持原字节，未乱写译文。
-- 仍在继续推进 v9 收尾与完整验证。
+- 仍在继续推进后续版本收尾与完整验证。
 
 如发现错字、缺字、溢出、乱码、卡死或界面异常，请在 Issues 中提供：
 

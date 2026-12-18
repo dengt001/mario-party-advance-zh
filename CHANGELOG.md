@@ -1,5 +1,16 @@
 # 版本进展
 
+## v0.9.0-preview（2026-12-18，内部 v9）
+
+- 发布补丁：`MarioPartyAdvance_CN_v9.ips`
+- 成品 ROM MD5：`d5eb6b0c3196ec378e2b1b6e41c93eb3`
+- 成品 ROM SHA256：`087b1b513ba855c83c35de6d97e945baeefe0b7350278b1e6d95b1f34785174f`
+- 成品 ROM CRC32：`974F7585`
+- 基于 v8 稳定基线，仅修改 map_hint 一条流：剩余 5 条英文提示 A…DiceBlock / A…Flag / A…All / A…Stop / A…Unflag 重绘为 掷骰子 / 标记 / 全部 / 停下 / 取消；连同 v8 已改 7 条，map_hint 12 条全部中文。
+- 静态差异审计 PASS；离线 tile 条带预览确认 12 条中文；隐藏桌面 mGBA 冷启动冒烟通过并取得真实 F12 资料页截图。
+- 如实保留未完成项：小游戏说明/结算独立样式 B…Back/A…Start 位图尚未定位替换；“当然！”与“绿色骰子格”真实 F12 未定点捕获；10 款小游戏关键路径未重跑；v9 新增 5 条提示尚待实机逐条复验；键盘 16×8 OK 仍保留英文。
+- 验证截图包：`MarioPartyAdvance_v9_screenshots.zip`（新增 v9 冷启动 F12、离线条带预览、v8 残留 A…Stop 修复前运行截图；未把离线图冒充 F12）。
+
 ## v0.8.0-preview（2026-12-18，内部 v8）
 
 - 发布补丁：`MarioPartyAdvance_CN_v8.ips`
