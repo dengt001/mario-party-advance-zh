@@ -1,5 +1,17 @@
 # 版本进展
 
+## v0.10.0-preview（2026-12-19，内部 v10）
+
+- 发布补丁：`MarioPartyAdvance_CN_v10.ips`
+- 成品 ROM MD5：`1be39648840a68b6c96b2d233ffa00ad`
+- 成品 ROM SHA256：`17ff2c0492a513a50fdfb44b0b199418d428d8f60c36f9415539efb6abc53cf2`
+- 成品 ROM CRC32：`232F17E9`
+- 基于 v9，仅修复 Health & Safety 冷启动短暂花屏：警告页 tile 不再使用 index15，白底改用 backdrop index0；启动早期调色板未就绪时保持纯黑，palette[0] 就绪后一次显示完整中文，无乱码中间态，不改变页面内容与停留时间。
+- 根因：替换页依赖延迟初始化的 palette[0]；游戏早期仅 palette[15] 为白、palette[0] 为黑，导致反相轮廓乱码。压缩流解码正确，非指针/压缩损坏。
+- 逐帧验证：v10 早期 f000-f003 纯黑、f004-f024 稳定完整中文；v9 原为 f002-f004 花屏、f005 正常，修复未引入额外停留/卡顿。差异审计 PASS，隐藏 mGBA 冷启动真实 F12 通过。
+- 验证截图包：`MarioPartyAdvance_v10_screenshots.zip`。
+- 历史版本与旧发布资产继续保留。
+
 ## v0.9.0-preview（2026-12-18，内部 v9）
 
 - 发布补丁：`MarioPartyAdvance_CN_v9.ips`

@@ -9,9 +9,9 @@
 最新补丁请前往 Releases 页面下载：
 
 - Release：<https://github.com/dengt001/mario-party-advance-zh/releases>
-- 当前版本：`v0.9.0-preview`
-- 补丁文件：`MarioPartyAdvance_CN_v9.ips`
-- 验证截图包：`MarioPartyAdvance_v9_screenshots.zip`
+- 当前版本：`v0.10.0-preview`
+- 补丁文件：`MarioPartyAdvance_CN_v10.ips`
+- 验证截图包：`MarioPartyAdvance_v10_screenshots.zip`
 - 版本进展：[`CHANGELOG.md`](CHANGELOG.md)
 
 ## 适用原版
@@ -24,13 +24,13 @@
 | SHA256 | `9966220a787c51f6c2e57149fd88440881a28344a7e1b024dfd8bc32ce0d343c` |
 | CRC32 | `F094A4CB` |
 
-补丁应用后的预期文件（v9）：
+补丁应用后的预期文件（v10）：
 
 | 项目 | 值 |
 |---|---|
-| MD5 | `d5eb6b0c3196ec378e2b1b6e41c93eb3` |
-| SHA256 | `087b1b513ba855c83c35de6d97e945baeefe0b7350278b1e6d95b1f34785174f` |
-| CRC32 | `974F7585` |
+| MD5 | `1be39648840a68b6c96b2d233ffa00ad` |
+| SHA256 | `17ff2c0492a513a50fdfb44b0b199418d428d8f60c36f9415539efb6abc53cf2` |
+| CRC32 | `232F17E9` |
 
 IPS 补丁文件校验：
 
