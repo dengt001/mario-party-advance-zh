@@ -1,5 +1,18 @@
 # 版本进展
 
+## v0.11.0-preview（2026-12-21，内部 v11）
+
+- 发布补丁：`MarioPartyAdvance_CN_v11.ips`（272026 bytes；MD5 `0b790fe3703696b631ffbfdf77a6d646`；SHA256 `e2b759d13220edd7ee7bc97e4c6a2f2833a4a8430e93c8e2fdde753521c457f2`）
+- 成品 ROM MD5：`36bd4baa79aa92d356e0287592a8e755`
+- 成品 ROM SHA256：`0492c565bb91ae3f79b038c5dc40deb98d4601ec33a47b078fb3402981288b66`
+- 成品 ROM CRC32：`818BCD57`
+- 基于 v10 稳定基线，仅将 block 53（小游戏介绍页标题/按键说明/描述）回退为原版英文并重指向 `0x7F3200`，其余 81 个文本块与 v10 完全一致。
+- 根因：双 GBA 单卡联机时主机送出扩展双字节中文文本，从机 multiboot 基础镜像仍用原版单字节 ASCII 渲染器，低字节被显示成重复 ASCII 字符（实拍 `CCBBEE--...` 与 v10 block 53 编码低字节精确对应）。从机 `Linking...` / `You won!` / `You lost...` 属基础镜像自带英文文本，保持正常。
+- 过渡取舍：小游戏介绍页在主机与从机均显示原版英文，从机不再乱码；其余 v10 中文保留，从机文案暂未中文化。
+- 验证：仅 block 53 与 block 表 4 字节变化的差异审计 PASS；IPS 回套 baseline 自测 PASS；v11 与 SRAM 版隐藏 mGBA 冷启动冒烟均为进程存活且捕获 3 帧。真机双 GBA 复测待实机反馈。
+- 验证截图包：`MarioPartyAdvance_v11_screenshots.zip`（含 v10 双机问题实拍与 v11 冷启动冒烟图，不冒充 v11 真机通过）。
+- 历史版本与旧发布资产继续保留；8 条 ODD 与未完成小游戏回归仍保持挂账。
+
 ## v0.10.0-preview（2026-12-19，内部 v10）
 
 - 发布补丁：`MarioPartyAdvance_CN_v10.ips`

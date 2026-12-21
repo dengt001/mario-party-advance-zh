@@ -6,7 +6,7 @@
 
 ## 分支说明
 
-- **简体中文（CN）**：`main` 分支，当前 `v0.10.0-preview`。
+- **简体中文（CN）**：`main` 分支，当前 `v0.11.0-preview`。
 - **繁体中文（CHT）**：独立 `zh-hant` 分支，当前 `v0.2.0-preview-cht`，与简体分支互不覆盖。
   - 分支：<https://github.com/dengt001/mario-party-advance-zh/tree/zh-hant>
   - Release：<https://github.com/dengt001/mario-party-advance-zh/releases/tag/v0.2.0-preview-cht>
@@ -16,9 +16,9 @@
 最新补丁请前往 Releases 页面下载：
 
 - Release：<https://github.com/dengt001/mario-party-advance-zh/releases>
-- 当前简体版本：`v0.10.0-preview`
-- 补丁文件：`MarioPartyAdvance_CN_v10.ips`
-- 验证截图包：`MarioPartyAdvance_v10_screenshots.zip`
+- 当前版本：`v0.11.0-preview`
+- 补丁文件：`MarioPartyAdvance_CN_v11.ips`
+- 验证截图包：`MarioPartyAdvance_v11_screenshots.zip`（含 v10 双机问题实拍与 v11 冷启动冒烟截图，真实双机复测素材待补）
 - 版本进展：[`CHANGELOG.md`](CHANGELOG.md)
 
 ## 适用原版
@@ -31,28 +31,28 @@
 | SHA256 | `9966220a787c51f6c2e57149fd88440881a28344a7e1b024dfd8bc32ce0d343c` |
 | CRC32 | `F094A4CB` |
 
-补丁应用后的预期文件（简体 v10）：
+补丁应用后的预期文件（v11）：
 
 | 项目 | 值 |
 |---|---|
-| MD5 | `1be39648840a68b6c96b2d233ffa00ad` |
-| SHA256 | `17ff2c0492a513a50fdfb44b0b199418d428d8f60c36f9415539efb6abc53cf2` |
-| CRC32 | `232F17E9` |
+| MD5 | `36bd4baa79aa92d356e0287592a8e755` |
+| SHA256 | `0492c565bb91ae3f79b038c5dc40deb98d4601ec33a47b078fb3402981288b66` |
+| CRC32 | `818BCD57` |
 
-IPS 补丁文件校验（v10）：
+IPS 补丁文件校验：
 
 | 项目 | 值 |
 |---|---|
-| 文件大小 | 267,861 字节 |
-| MD5 | `ab746b443ad28015b701560c7ced5473` |
-| SHA256 | `e415b0c9bc34079eaabe9766067636f4d99517c95244749c02be7a9bd86fc321` |
+| 大小 | 272026 bytes |
+| MD5 | `0b790fe3703696b631ffbfdf77a6d646` |
+| SHA256 | `e2b759d13220edd7ee7bc97e4c6a2f2833a4a8430e93c8e2fdde753521c457f2` |
 
 ## 使用方法
 
 1. 准备上述校验值一致的美版原版 ROM，并复制一份作为补丁目标，不要直接覆盖唯一原版备份。
 2. 使用支持 IPS 的补丁工具，例如 FLIPS、Luna IPS 等。
-3. 选择原版 ROM 和 `MarioPartyAdvance_CN_v10.ips`，应用补丁并保存为新的 `.gba` 文件。
-4. 检查输出 ROM 的 MD5 是否为 `1be39648840a68b6c96b2d233ffa00ad`。
+3. 选择原版 ROM 和 `MarioPartyAdvance_CN_v11.ips`，应用补丁并保存为新的 `.gba` 文件。
+4. 检查输出 ROM 的 MD5 是否为 `36bd4baa79aa92d356e0287592a8e755`。
 5. 使用 GBA 模拟器或合法烧录设备运行。
 
 模拟器试玩建议使用 mGBA。实机烧录可能受到烧录卡、供电、接触和卡带兼容性影响；若出现擦写失败，请先更换烧录环境，不要直接判定为补丁问题。
@@ -64,20 +64,28 @@ IPS 补丁文件校验（v10）：
 - 使用 **Ark Pixel 12px proportional** 主字体，并用 **Fusion Pixel 12px** 补齐 Ark 缺失的 36 个字（如“蘑”“骰”“然”等）；已加入真实 cmap 覆盖与 tofu 空心框硬校验。
 - 修复对话行溢出与字距问题；Portrait 对话限制为 23 cells/行、最多 2 行。
 - 位图 UI 中文化：Health & Safety、标题 logo 与“按开始键开始”、主菜单三项、世界选择四行（蘑菇城 / 游乐岛 / 派对岛 / 挑战岛）、地图 HUD、底部按键提示、任务/角色列表底部“选择 / 返回 / 确认”、护照顶部“编号 / 删除”等。
-- v10 修复 Health & Safety 冷启动短暂花屏：警告页 tile 改用 backdrop index0，启动早期调色板未就绪时保持纯黑，调色板就绪后直接显示完整中文警告页；逐帧抓取确认无乱码中间态。
-- 已在隐藏桌面 mGBA 完成 v10 冷启动、逐帧过渡、真实 F12 与关键界面验证。
+- 已在隐藏桌面 mGBA 完成 v8 冷启动、主菜单、世界选择、地图菜单、任务列表和 Passport 查看页整屏截图验证。
+
+## v11 联机乱码过渡修复
+
+- 针对双 GBA 单卡联机中“从机小游戏介绍页乱码”，定位为编码/字库路径不同步：主机使用扩展双字节中文编码与新字库，从机 multiboot 基础镜像仍使用原版单字节 ASCII 渲染器，导致中文本低字节被显示为重复 ASCII 字符。
+- v11 保留 v10 全部中文基线，仅将 block 53（小游戏介绍页标题/按键说明/描述）回退为原版英文，主机和从机介绍页均干净显示原版英文，从机不再乱码。
+- 从机基础镜像自带的 `Linking... One moment please.`、`You won!`、`You lost...` 原本就是正常英文，本次未中文化。
+- 这是兼容过渡版本：小游戏介绍页暂回退英文；后续版本再评估“主机中文 + 从机英文”的双文本源，或从机中文字库/渲染器移植。
+- 已验证：差异审计仅 block 53 与 block 表 4 字节变化；v11 的 block 53 与 baseline 原版一致；IPS 回套自测 PASS；隐藏 mGBA 冷启动冒烟 PASS。**双 GBA 真机复测仍待实机反馈**。
+- 历史 8 条异常原始记录（`B71:23`、`B80:29..35`）保持原字节；旧版本资产与 v10 发布均保留。
 
 ## 已知问题
 
 当前仍为预览构建，以下内容尚未完全结束：
 
+- v11 仅在静态审计与模拟器冷启动层面通过，尚未完成真机双 GBA 联机复测；mGBA 不能模拟 multiboot 双机，真机为最终验收。
+- 小游戏介绍页在 v11 中为原版英文（过渡兼容取舍）；从机 `Linking...` / `You lost...` 仍为英文。
 - “当然！”与“绿色骰子格”两个点名字符串尚未在真实流程中定点截图确认（缺字已由字库覆盖硬校验证明补齐）。
 - 小游戏说明/结算底部 `B…Back / A…Start` 英文位图尚未定位替换。
 - 10 款小游戏关键路径尚未重跑完整回归。
 - v9 新增 5 条提示已通过静态差异审计、离线 tile 预览与隐藏 mGBA 冷启动冒烟，但尚未在实机流程中逐条走到触发点补 F12。
-- 小游戏说明/结算为独立视觉样式，不属于 map_hint 流；尚未覆盖。
 - 姓名输入键盘的 16×8 `OK` 区域因 8px 中文点阵清晰度不足，暂时保留原版英文 `OK`。
-- 8 条异常原始记录（`B71:23`、`B80:29..35`）保持原字节，未乱写译文。
 - 仍在继续推进后续版本收尾与完整验证。
 
 如发现错字、缺字、溢出、乱码、卡死或界面异常，请在 Issues 中提供：
