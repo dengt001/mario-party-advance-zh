@@ -1,5 +1,18 @@
 # 版本进展
 
+## v0.12.0-preview（2026-12-21，内部 v12）
+
+- 发布补丁：`MarioPartyAdvance_CN_v12.ips`
+- 成品 ROM MD5：`b0ac0c8fa62012666215816e27510600`
+- 成品 ROM SHA256：`bd147c5d5695a538148ce135e61ec173678e60929698936e57af327b6513fb00`
+- 成品 ROM CRC32：`3CE0E7BC`
+- 当前 GBFLASH SRAM 卡带版 MD5：`8ab6e528e139540df11d5c15ee3a9d14`
+- 基于 v10 中文完整基线：恢复中文 block 53；从机 multiboot 基础镜像追加 959 个 1bpp 紧凑中文字形、展开表与宿主 glyph 映射表，补丁 plain 与 markup 两套文本渲染/测量路径，从机可直接渲染扩展中文 pair。
+- 从机基础提示中文化：`Linking...` → `连接中 / 请稍候。`、`You won!` → `你赢了！`、`You lost...` → `你输了。`、`Link complete.` / `It's a tie...` / `Turn the power OFF...` / `Link error...`。
+- 离线验证：从机直启显示中文 Linking；从机临时指向 block 53 record 134..138 后正确显示 `蓄力打出超级重拳！`、`移动 出拳 蓄力`；普通/SRAM 版隐藏 mGBA 冷启动冒烟 PASS；IPS 自测还原 PASS。
+- 验证截图包：`MarioPartyAdvance_v12_screenshots.zip`。
+- 双 GBA 真机联机复测待反馈；v11 过渡版与 v10 及更早资产全部保留未删除。
+
 ## v0.11.0-preview（2026-12-21，内部 v11）
 
 - 发布补丁：`MarioPartyAdvance_CN_v11.ips`（272026 bytes；MD5 `0b790fe3703696b631ffbfdf77a6d646`；SHA256 `e2b759d13220edd7ee7bc97e4c6a2f2833a4a8430e93c8e2fdde753521c457f2`）
