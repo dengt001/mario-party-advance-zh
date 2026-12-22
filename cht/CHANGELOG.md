@@ -1,5 +1,17 @@
 # 版本进展（繁体 zh-hant 分支）
 
+## v0.3.0-preview-cht（2026-12-22，内部 TC v0.3）
+
+- **同源移植简体 v13 单卡联机修复**：以繁体 v0.2 为宿主，保留全部繁体文本、字库与位图 UI；从机 multiboot 扩展繁体紧凑字库与映射（host `0x2C1E94..0x2CB158`，961 个 glyph），从机基础提示繁体化（`連線中／請稍候。`、`連線完成。`、`你贏了！`、`你輸了。`、`平局。`、`關閉電源並拔下連接線。`、`連線錯誤。` 等）；三处 markup trail 判定放宽为 `0x80..0xFE`，公共 DBCS 解码器入口 trampoline 到新增 cave。
+- **修复目标**：单卡联机客机小游戏介绍页标题、说明框与打字机行拆字乱码（简体 v13 已在真机双机实测通过，繁体 v0.3 为同源移植版）。
+- **成品 ROM（普通 EEPROM 版）**：`MarioPartyAdvance_TC.gba`，8,388,608 字节，MD5 `68a08441632f7f8c53ff049da2b7a512`，SHA256 `a9299ad6c5d3ff6c90e09bc696b33618cab76ca2659dfcb88d9f8b0c60f1ab87`，CRC32 `125DC2DE`。
+- **成品 ROM（SRAM 存档版）**：`MarioPartyAdvance_TC_v0.3.0-preview-cht_SRAM存档版.gba`，8,388,608 字节，MD5 `4a4948b34c14126c7e96a5384403ebf6`，SHA256 `75f4a88572407265b2e7310d198ceda7ee11227db14fb4a6e1d8a5fd3b73efdb`，CRC32 `49FEDF86`。
+- **IPS**：`MarioPartyAdvance_TC.ips`，67 条记录，303,279 字节；MD5 `c6c2b41b5a9b7e9b9493db3ef8bb506d`，SHA256 `9c8dc4ee8853c801c1487dd6678c3f2735c7fd2d6e5c24468ce73bd9103c1d84`，CRC32 `D87160C8`；从原版应用后逐字节还原通过。
+- **离线与模拟器验证**：从机直启镜像显示 `連線中／請稍候。`；2026-12-22 隐藏桌面 mGBA 0.10.5 完成普通版与 SRAM 版冷启动 + 开场 26 帧走查（26/26 帧非空），两版冷启动首帧一致；mGBA 自动识别 EEPROM 8192B / SRAM 32768B；参与简繁对照 1080p 最终测试视频录制。
+- **截图**：`screenshots_v0.3/`（新）；`MarioPartyAdvance_TC_v0.3_screenshots.zip`。
+- **未完成项（如实标注）**：繁体 v0.3 尚未在真机双 GBA 完成单卡联机复测；双卡（多卡）联机解锁放到下一阶段；10 款小游戏完整回归、底部英文按键位图、姓名输入 `OK` 等旧挂账不变。
+- **归档保留**：v0.2.0-preview-cht 与 v0.1.0-preview-cht 的 ROM/IPS/文档均保留在各自归档目录，未删除。
+
 ## v0.2.0-preview-cht（2026-12-19，内部 TC v2）
 
 - **独立分支隔离**：在 `v10_trad_work/stage2` 独立目录内完成，未写回简体 main，未覆盖简体 v9/v10 交付物；v0.1.0-preview-cht 成品与校验在本分支归档保留。
