@@ -1,5 +1,19 @@
 # 版本进展
 
+## v0.13.0-preview（2026-12-22，内部 v13）
+
+- 发布补丁：`MarioPartyAdvance_CN_v13.ips`（305170 bytes，72 条 IPS 记录；MD5 `bc86a5d512178a9f783bbdede615122b`；SHA256 `afc34521e833998c379ca9c3faa1037dbd0f178a800ae381ddbc784ba5b8b210`；CRC32 `5481CB76`）
+- 成品 ROM（普通 EEPROM 版）：MD5 `7ebc6c49795e63e7e57f2fbeef5e5228`；SHA256 `71b8414dba6a35ec7cd62dda5664d5be19944426ceea353d69279745d0a1ee97`；CRC32 `E8016051`；8,388,608 bytes
+- 成品 ROM（SRAM 存档版）：MD5 `19935d9e82f026e27d0aced0145f0a34`；SHA256 `0cb0e792ae631529e9adad97217ef4aee3de79def81791cc09e252827e364f09`；CRC32 `B3A27D09`；8,388,608 bytes
+- 基于 v12 从机字库/映射基线，修复单卡联机客机小游戏介绍页标题、说明框与打字机行拆字乱码：
+  - 将三处 markup trail 判定放宽到 `0x80..0xFE`；
+  - 将公共 DBCS 解码器 `0x20341A8` 入口通过 trampoline 指向新增 cave8；
+  - 客机小游戏介绍页标题、说明与下方按键说明均正常显示中文；v12 已中文化的连接等待提示保持不变。
+- 真机验证：2026-12-21 用户以 Goodboy 32MiB 卡带烧录 v13 SRAM 存档版（MD5 `19935d9e82f026e27d0aced0145f0a34`）完成双 GBA 单卡联机实测，连接等待页、客机小游戏介绍页标题/说明/按键行均正常，判为通过。
+- 模拟器最终回归（2026-12-22，隐藏桌面 mGBA 0.10.5）：简体 v13 普通版与 SRAM 版均完成冷启动 + 开场剧情 26 帧走查（26/26 非空帧）；两版冷启动首帧逐字节一致；mGBA 自动识别存档类型为 EEPROM 8192B / SRAM 32768B；录制 390 帧开场序列并合成 1080p 简繁对照视频。
+- 验证截图包：`MarioPartyAdvance_v13_screenshots.zip`。
+- 旧版本资产与 v0.12.0-preview 及更早 Release 全部保留，未删除。
+
 ## v0.12.0-preview（2026-12-21，内部 v12）
 
 - 发布补丁：`MarioPartyAdvance_CN_v12.ips`
