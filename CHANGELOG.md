@@ -1,5 +1,7 @@
 # 版本进展
 
+> 本分支 `zh-hant` 的繁体版本进展请见 [`cht/CHANGELOG.md`](cht/CHANGELOG.md)（当前 `v0.3.0-preview-cht`）；以下为分支历史继承的简体旧记录（v0.10 及更早），保留不删除。
+
 ## v0.10.0-preview（2026-12-19，内部 v10）
 
 - 发布补丁：`MarioPartyAdvance_CN_v10.ips`

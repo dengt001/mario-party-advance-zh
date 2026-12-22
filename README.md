@@ -1,85 +1,21 @@
-# 马里奥聚会 Advance 简体中文汉化补丁
+# 马里奥聚会 Advance 汉化 · 繁体中文分支（zh-hant）
 
-非官方个人汉化预览版，对应游戏为美版 **Mario Party Advance**。
+本分支是 **繁体中文（zh-Hant / CHT）** 的独立发布分支，与简体中文 `main` 分支互不覆盖。
 
-> 本仓库不提供原版 ROM，也不直接分发完整汉化 ROM；仅提供 IPS 补丁、校验信息和使用说明。请使用自己合法备份的原版游戏。
+- 当前版本：**`v0.3.0-preview-cht`**（2026-12-22）
+- Release：<https://github.com/dengt001/mario-party-advance-zh/releases/tag/v0.3.0-preview-cht>
+- 繁体说明：[`cht/README.md`](cht/README.md)
+- 繁体版本进展：[`cht/CHANGELOG.md`](cht/CHANGELOG.md)
+- 繁体校验值：[`cht/CHECKSUMS.md`](cht/CHECKSUMS.md)
+- 繁体截图：`cht/screenshots_v0.3/`（当前 v0.3）；旧 `cht/screenshots/` 为 v0.2 归档
+- 繁体补丁：`cht/MarioPartyAdvance_TC.ips`（v0.3，Release 资产名 `MarioPartyAdvance_TC_v0.3.ips`）
+- 繁体成品：`cht/MarioPartyAdvance_TC.gba`（v0.3 普通版）；v0.2/v0.1 归档分别在 `cht/v0.2.0-preview-cht/`、`cht/v0.1.0-preview-cht/`
 
-## 下载
+简体中文分支（main）：
 
-最新补丁请前往 Releases 页面下载：
+- 分支：<https://github.com/dengt001/mario-party-advance-zh/tree/main>
+- 当前版本：`v0.13.0-preview`
+- Release：<https://github.com/dengt001/mario-party-advance-zh/releases/tag/v0.13.0-preview>
+- 简体说明：[main 分支 README](https://github.com/dengt001/mario-party-advance-zh/blob/main/README.md)
 
-- Release：<https://github.com/dengt001/mario-party-advance-zh/releases>
-- 当前版本：`v0.10.0-preview`
-- 补丁文件：`MarioPartyAdvance_CN_v10.ips`
-- 验证截图包：`MarioPartyAdvance_v10_screenshots.zip`
-- 版本进展：[`CHANGELOG.md`](CHANGELOG.md)
-
-## 适用原版
-
-请使用美版原版 ROM，文件大小为 8,388,608 字节。
-
-| 项目 | 值 |
-|---|---|
-| MD5 | `9d0d27345bf88de8b025aa24d54d6bad` |
-| SHA256 | `9966220a787c51f6c2e57149fd88440881a28344a7e1b024dfd8bc32ce0d343c` |
-| CRC32 | `F094A4CB` |
-
-补丁应用后的预期文件（v10）：
-
-| 项目 | 值 |
-|---|---|
-| MD5 | `1be39648840a68b6c96b2d233ffa00ad` |
-| SHA256 | `17ff2c0492a513a50fdfb44b0b199418d428d8f60c36f9415539efb6abc53cf2` |
-| CRC32 | `232F17E9` |
-
-IPS 补丁文件校验：
-
-| 项目 | 值 |
-|---|---|
-| MD5 | `2bb8fd1f638a84c1eab4be47dd937b89` |
-| SHA256 | `0ecde21a7f8304890c2f0ea8fd3deb3b7799272aba2aa451b5b8ae139fb10b28` |
-
-## 使用方法
-
-1. 准备上述校验值一致的美版原版 ROM，并复制一份作为补丁目标，不要直接覆盖唯一原版备份。
-2. 使用支持 IPS 的补丁工具，例如 FLIPS、Luna IPS 等。
-3. 选择原版 ROM 和 `MarioPartyAdvance_CN_v9.ips`，应用补丁并保存为新的 `.gba` 文件。
-4. 检查输出 ROM 的 MD5 是否为 `d5eb6b0c3196ec378e2b1b6e41c93eb3`。
-5. 使用 GBA 模拟器或合法烧录设备运行。
-
-模拟器试玩建议使用 mGBA。实机烧录可能受到烧录卡、供电、接触和卡带兼容性影响；若出现擦写失败，请先更换烧录环境，不要直接判定为补丁问题。
-
-## 当前汉化内容
-
-- 82 个文本块、5585 条文本记录、4963 条唯一文本完成翻译与回填。
-- 字库覆盖当前文本使用的 1742 个 CJK/全角字符。
-- 使用 **Ark Pixel 12px proportional** 主字体，并用 **Fusion Pixel 12px** 补齐 Ark 缺失的 36 个字（如“蘑”“骰”“然”等）；已加入真实 cmap 覆盖与 tofu 空心框硬校验。
-- 修复对话行溢出与字距问题；Portrait 对话限制为 23 cells/行、最多 2 行。
-- 位图 UI 中文化：Health & Safety、标题 logo 与“按开始键开始”、主菜单三项、世界选择四行（蘑菇城 / 游乐岛 / 派对岛 / 挑战岛）、地图 HUD、底部按键提示、任务/角色列表底部“选择 / 返回 / 确认”、护照顶部“编号 / 删除”等。
-- 已在隐藏桌面 mGBA 完成 v8 冷启动、主菜单、世界选择、地图菜单、任务列表和 Passport 查看页整屏截图验证。
-
-## 已知问题
-
-当前仍为预览构建，以下内容尚未完全结束：
-
-- “当然！”与“绿色骰子格”两个点名字符串尚未在真实流程中定点截图确认（缺字已由字库覆盖硬校验证明补齐）。
-- 小游戏说明/结算底部 `B…Back / A…Start` 英文位图尚未定位替换。
-- 10 款小游戏关键路径尚未重跑完整回归。
-- v9 新增 5 条提示已通过静态差异审计、离线 tile 预览与隐藏 mGBA 冷启动冒烟，但尚未在实机流程中逐条走到触发点补 F12。
-- 小游戏说明/结算为独立视觉样式，不属于 map_hint 流；v9 未覆盖、未宣称修复。
-- 姓名输入键盘的 16×8 `OK` 区域因 8px 中文点阵清晰度不足，暂时保留原版英文 `OK`。
-- 8 条异常原始记录（`B71:23`、`B80:29..35`）保持原字节，未乱写译文。
-- 仍在继续推进后续版本收尾与完整验证。
-
-如发现错字、缺字、溢出、乱码、卡死或界面异常，请在 Issues 中提供：
-
-1. 出现位置或界面名称；
-2. 截图；
-3. 模拟器版本或烧录设备/实机环境；
-4. 使用的补丁版本与输出 ROM MD5。
-
-## 免责声明
-
-本补丁为非官方个人汉化作品，仅供学习交流和个人研究使用，不用于商业用途。游戏原作、角色、音乐、图像及相关素材的著作权归 Nintendo、HUDSON SOFT 等原权利方所有。
-
-如权利方认为本仓库内容不适宜公开，可联系仓库所有者处理。
+> 本补丁为非官方个人汉化预览版，仅供学习交流与个人研究使用，不用于商业用途。游戏原作、角色、音乐、图像及相关素材的著作权归 Nintendo、HUDSON SOFT 等原权利方所有。本作由 AI 协助汉化与文档素材制作。
